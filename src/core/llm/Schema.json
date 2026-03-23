@@ -1,0 +1,42 @@
+{
+  "title": "LLM State Delta Response",
+  "description": "Schema for LLM responses representing internal reasoning, dialogue, and deterministic state updates for OS-ICEM+ Virtual Classroom Simulator.",
+  "type": "object",
+  "properties": {
+    "reasoning_trace": {
+      "type": "string",
+      "description": "Internal reasoning: evaluation of the teacher's action based on ABA and psychology, and the justification for the state deltas."
+    },
+    "dialogue_response": {
+      "type": "string",
+      "description": "The verbal or non-verbal response from the student, or description of the classroom atmosphere and reactions."
+    },
+    "state_deltas": {
+      "type": "array",
+      "description": "Deterministic list of parameter updates to apply to the game engine state (MVC decoupling).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target_id": {
+            "type": "string",
+            "description": "ID of the target entity (e.g., 'student_01', 'environment', 'teacher')."
+          },
+          "parameter": {
+            "type": "string",
+            "description": "The specific state parameter to update (e.g., 'engagement', 'stress', 'resilience', 'peer_affinity', 'fatigue')."
+          },
+          "delta_value": {
+            "type": "number",
+            "description": "The numerical integer/float change to apply to the parameter. E.g., +5, -2."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Brief explanation of why this specific parameter changed (for causal inference logs)."
+          }
+        },
+        "required": ["target_id", "parameter", "delta_value", "reason"]
+      }
+    }
+  },
+  "required": ["reasoning_trace", "dialogue_response", "state_deltas"]
+}

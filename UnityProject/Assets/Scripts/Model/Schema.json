@@ -1,0 +1,29 @@
+{
+  "title": "LLM State Delta Response",
+  "description": "Schema for LLM responses representing internal reasoning, dialogue, and deterministic state updates.",
+  "type": "object",
+  "properties": {
+    "reasoning_trace": {
+      "type": "string",
+      "description": "Internal reasoning: evaluation based on ABA and psychology."
+    },
+    "dialogue_response": {
+      "type": "string",
+      "description": "Response from the student or description of classroom."
+    },
+    "state_deltas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target_id": { "type": "string" },
+          "parameter": { "type": "string" },
+          "delta_value": { "type": "number" },
+          "reason": { "type": "string" }
+        },
+        "required": ["target_id", "parameter", "delta_value", "reason"]
+      }
+    }
+  },
+  "required": ["reasoning_trace", "dialogue_response", "state_deltas"]
+}
